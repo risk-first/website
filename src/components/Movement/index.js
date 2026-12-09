@@ -94,41 +94,17 @@ Just picked up "Risk-First Software Development" — a really interesting way to
         }));
     };
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
 
-        try {
-            console.log('Submitting form data:', formData);
-            console.log('Current origin:', window.location.origin);
-            console.log('Current protocol:', window.location.protocol);
-            console.log('Current hostname:', window.location.hostname);
+        const subject = encodeURIComponent('Free Risk-First Second Edition request');
+        const body = encodeURIComponent(
+            `Please send me a free digital copy of Risk-First Software Development (Second Edition).\n\n` +
+            `Email: ${formData.email}\n` +
+            `Post link: ${formData.socialLink}\n`
+        );
 
-            // Use HTTPS through Cloudflare
-            const response = await fetch('https://automation.riskfirst.org/api/movement/submit', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(formData),
-            });
-
-            console.log('Response status:', response.status);
-            console.log('Response headers:', response.headers);
-
-            if (response.ok) {
-                const result = await response.text();
-                console.log('Response body:', result);
-                // Redirect to thank you page
-                window.location.href = '/books/Movement-Thank-You';
-            } else {
-                const errorText = await response.text();
-                console.error('Form submission failed:', response.status, errorText);
-                alert('There was an error submitting the form. Please try again.');
-            }
-        } catch (error) {
-            console.error('Error submitting form:', error);
-            alert('There was an error submitting the form. Please try again.');
-        }
+        window.location.href = `mailto:risk-first-book@kite9.com?subject=${subject}&body=${body}`;
     };
 
     return (
